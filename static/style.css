@@ -1,0 +1,130 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f1e9;
+    color: #35251d;
+}
+
+.hero {
+    text-align: center;
+    padding: 42px 20px;
+    color: white;
+    background: linear-gradient(135deg, #4b2e20, #95623d);
+}
+
+.hero h1 {
+    margin: 0 0 10px;
+    font-size: 2.4rem;
+}
+
+.hero p {
+    margin: 0;
+    color: #f3e6d8;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 32px auto;
+}
+
+.coffee-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.coffee-card {
+    padding: 24px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(65, 40, 24, 0.10);
+    text-align: center;
+}
+
+.coffee-emoji {
+    font-size: 3.2rem;
+}
+
+.coffee-card h2 {
+    margin: 12px 0 8px;
+    color: #5b3825;
+}
+
+.description {
+    min-height: 45px;
+    color: #76675e;
+    line-height: 1.5;
+}
+
+.rating-summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 20px 0;
+    font-size: 0.95rem;
+}
+
+.average {
+    color: #a65f13;
+    font-weight: bold;
+}
+
+.votes {
+    color: #82766e;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+form label {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+select,
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+select {
+    border: 1px solid #d8c8ba;
+    background: #fffdfb;
+}
+
+button {
+    border: none;
+    color: white;
+    background: #6f452b;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4b2e20;
+}
+
+.message {
+    margin-bottom: 20px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #e4f5e7;
+    color: #225c2c;
+    text-align: center;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    color: #82766e;
+}

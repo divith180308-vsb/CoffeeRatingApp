@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Rating App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="hero">
+        <h1>☕ Coffee Rating</h1>
+        <p>Discover your favourite coffee and rate every cup.</p>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="coffee-grid">
+            {% for coffee in coffees %}
+                <article class="coffee-card">
+                    <div class="coffee-emoji">{{ coffee.emoji }}</div>
+                    <h2>{{ coffee.name }}</h2>
+                    <p class="description">{{ coffee.description }}</p>
+
+                    <div class="rating-summary">
+                        {% if coffee.total_ratings > 0 %}
+                            <span class="average">★ {{ coffee.average_rating }}/5</span>
+                            <span class="votes">{{ coffee.total_ratings }} vote(s)</span>
+                        {% else %}
+                            <span class="average">Not rated yet</span>
+                            <span class="votes">0 votes</span>
+                        {% endif %}
+                    </div>
+
+                    <form action="{{ url_for('rate_coffee') }}" method="POST">
+                        <input type="hidden" name="coffee_id" value="{{ coffee.id }}">
+
+                        <label for="rating-{{ coffee.id }}">Your rating</label>
+                        <select id="rating-{{ coffee.id }}" name="rating" required>
+                            <option value="">Choose stars</option>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Very good</option>
+                            <option value="3">3 - Good</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Poor</option>
+                        </select>
+
+                        <button type="submit">Submit Rating</button>
+                    </form>
+                </article>
+            {% endfor %}
+        </section>
+    </main>
+
+    <footer>
+        <p>Coffee Rating Application · Flask & SQLite</p>
+    </footer>
+</body>
+</html>
